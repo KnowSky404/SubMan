@@ -4,8 +4,11 @@ set -euo pipefail
 base=$1
 candidate=$2
 head=$3
-[[ "$(git rev-parse "$candidate^1")" == "$base" ]]
-[[ "$(git rev-parse "$candidate^2")" == "$head" ]]
+read -r revision first_parent second_parent additional_parents < <(
+  git rev-list --parents --max-count=1 "$candidate"
+)
+[[ "$revision" == "$candidate" && "$first_parent" == "$base" &&
+  "$second_parent" == "$head" && -z "$additional_parents" ]]
 
 files=$(mktemp)
 trap 'rm -f "$files"' EXIT

@@ -31,6 +31,22 @@ expect_scope() {
 
 echo 'Guide edit' > docs/wiki/User-Guide.md
 expect_scope docs
+touch docs/wiki/Development.zh-CN.md
+expect_scope full
+mkdir -p docs/agents/example
+touch docs/agents/example/SKILL.md
+expect_scope full
+touch AGENTS.md
+expect_scope full
+
+tree=$(git write-tree)
+head=$(git commit-tree "$tree" -p "$base" -m head)
+other=$(git commit-tree "$tree" -p "$base" -m other)
+candidate=$(git commit-tree "$tree" -p "$base" -p "$head" -p "$other" -m octopus)
+if bash "$scripts/ci-scope.sh" "$base" "$candidate" "$head"; then
+  echo 'Accepted an integration with an unrelated third parent' >&2
+  exit 1
+fi
 touch src/app.css
 echo 'Guide edit' > docs/wiki/User-Guide.md
 expect_scope ui
