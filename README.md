@@ -32,8 +32,8 @@ See the [user guide](docs/wiki/User-Guide.md) for setup and recovery.
 
 ## Local development
 
-Use a dedicated task branch and run checks scoped to the change. CI and Codex
-review run in parallel. Verify the integration before an authorized rebase
+Use a dedicated task branch and run checks scoped to the change. Run CI and
+independent review in parallel. Verify the integration before an authorized rebase
 merge and follow the separate production release gates.
 See [development workflow](docs/wiki/Development.md#worktree-and-pr-workflow).
 

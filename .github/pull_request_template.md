@@ -8,7 +8,7 @@
 
 - Base, head and tested integration SHA
 - Local checks and CI links, toolchain and limitations
-- Review cycle / budget, code and security review links, reviewed SHA and completion times
+- Review cycle / budget, reviewer or tool, code and security review evidence, reviewed base and HEAD, completion times
 - Findings fixed, deferred or dismissed with rationale, and remaining blockers
 
 ## Handoff

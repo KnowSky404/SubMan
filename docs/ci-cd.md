@@ -143,10 +143,9 @@ deployment permissions. Keep runtime `GITHUB_TOKEN` and `SUBMAN_API_TOKEN`
 in Worker secrets without copying them to CI, builds or fixtures. Release
 dispatch stays manual.
 
-Verify Codex automatic code and security review settings in the provider.
-Until there is an enforced provider gate, the authorized merge actor must
-verify current-head review evidence and dispositions. GitHub's required CI
-check does not attest to Codex review.
+Verify the platform-required checks and approvals. The authorized merge actor
+also verifies current-head review evidence and finding dispositions as defined
+in [AGENTS.md](../AGENTS.md#review-and-completion).
 
 ## Workflow measurements
 
