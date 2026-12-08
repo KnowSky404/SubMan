@@ -10,6 +10,8 @@ production deployment and real-provider acceptance require separate evidence.
 
 ### Development workflow
 
+- Allow equivalent independent code review with evidence for the current HEAD.
+  Security-relevant and R3 changes still require security review.
 - Adopted the pinned Manifest baseline, risk-based local checks, bounded
   review cycles, and compact PR handoff evidence.
 - Added scoped PR CI with a stable verification gate and one shared test build.
