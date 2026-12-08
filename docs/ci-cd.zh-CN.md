@@ -101,8 +101,8 @@ CI 工作流或分类策略变更仍需 R3 审查。
 限定到目标账户和最小 Workers 部署权限。运行时 `GITHUB_TOKEN`、`SUBMAN_API_TOKEN`
 留在 Worker secrets，避免进入 CI、构建或 fixture。发布保持手动触发。
 
-核对 Codex 自动代码与安全审查设置。平台门禁未强制执行前，由获授权的合并者核对
-当前 head 的审查证据与发现处置。GitHub 必需 CI 检查无法证明 Codex 已完成审查。
+核对平台要求的检查和审批。获授权的合并者还须按
+[AGENTS.md](../AGENTS.md#review-and-completion) 核对当前 HEAD 的审查证据和问题处置。
 
 ## 流程度量
 

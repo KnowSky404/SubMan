@@ -34,27 +34,28 @@ critical CI or release control is R3.
 
 | Risk | Examples | Verification and acceptance | Review cycles |
 | --- | --- | --- | --- |
-| R0 | Ordinary prose or comments | Diff, commands and links, docs check as applicable, fast CI | One required Codex Code Review pass, no discretionary cycles |
+| R0 | Ordinary prose or comments | Diff, commands and links, docs check as applicable, fast CI | One independent code review pass, no discretionary cycles |
 | R1 | Isolated CSS, copy, presentation | Scoped local checks and fast CI, browser or runtime checks where affected | Up to 2 |
 | R2 | Feature, API, state, performance | Affected full suites in CI, relevant critical paths in isolated Worker/browser, brief rollback | Up to 3 |
-| R3 | Auth, permissions, secrets, migration, integrity, CI/release gates | Full affected suites, independent local review or Owner-approved equivalent, isolated critical and failure paths, explicit compatibility/recovery/rollback | 3 before Owner arbitration |
+| R3 | Auth, permissions, secrets, migration, integrity, CI/release gates | Full affected suites, additional independent local review or Owner-approved equivalent, isolated critical and failure paths, explicit compatibility/recovery/rollback | 3 before Owner arbitration |
 
-All PRs require `CI / verify` for the tested integration and completed Codex
-Code Review for the current head. Require security review for security-relevant
-changes and all R3 tasks, plus every configured required review. An unavailable
-or flaky required result blocks readiness. SubMan uses the local Worker/DO and synthetic
-browser fixtures for candidate acceptance. If they cannot prove a material
-boundary, record the gap and get approval for equivalent isolated acceptance.
+All PRs require `CI / verify` for the tested integration and completed independent
+code review for the current head. Security-relevant changes and all R3 tasks
+also require security review. Keep every platform-required check and approval.
+SubMan uses the local Worker/DO and synthetic browser fixtures for candidate
+acceptance. If they cannot prove a material boundary, record the gap and get
+approval for equivalent isolated acceptance.
 Use no shared PRE/production resources or real data for tests.
 
 ### Review and completion
 
-- Read the actual provider configuration and start independent checks/reviews in
-  parallel. Check for automatic review first. Verify bot identity
-  (`chatgpt-codex-connector[bot]`), each review type's head, completion time and
-  links, and inline findings. For a new head, request only required reviews that
-  are absent and idle. A reaction, an older review, or a green CI check alone
-  cannot establish review completion. Verify the relevant base separately.
+- Start CI and independent reviews in parallel. Review the complete diff from
+  the verified target base to the current HEAD. Code review may use
+  `codex review --base <target-ref>` or an equivalent reviewer or tool. Security
+  review must cover the affected trust boundaries. Reuse completed evidence
+  only for the same base, HEAD and scope. Verify the actual platform requirements
+  and record the reviewer or tool, base, HEAD, type, completion time and findings.
+  A reaction or CI status alone does not establish completion.
 - Batch fixes for blocking findings. Review correctness and trust boundaries,
   leaving deterministic checks to CI. P0/P1 block. P2 blocks if acceptance,
   safety or risk requires it. P3 and suggestions normally permit deferral.

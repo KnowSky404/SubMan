@@ -6,7 +6,7 @@
 
 项目规则与风险矩阵见 [AGENTS.md](../../AGENTS.md)。采用的 Manifest 固定版本为
 [`6f387de5065b6ffc475908880362939185ff89d7`](https://github.com/KnowSky404/Manifest/blob/6f387de5065b6ffc475908880362939185ff89d7/docs/AI_NATIVE_DEVELOPMENT_WORKFLOW.md)。
-更新基线前先审查变化。SubMan 对 R0 保留 Codex 代码审查，候选版本使用隔离的本地
+更新基线前先审查变化。SubMan 对 R0 要求独立代码审查，候选版本使用隔离的本地
 Worker、DO 和浏览器验收。测试无法覆盖关键边界时，由 Owner 批准等效验收。
 
 从已核对的主分支版本创建任务分支，并保留原 checkout：
@@ -34,10 +34,9 @@ GitHub CLI 的多行正文使用临时文件和 `--body-file`。
 
 ## 合并前审查
 
-并行启动 CI 与必需审查。PR 转为 ready 或 head 更新后检查机器人摘要，逐项核对
-审查作者、对应 SHA、完成时间和行内发现。确认必需审查未启动且无在途任务后，
-使用 `@codex review` 或 `@codex security review` 触发一次。R3 还需独立本地审查
-或 Owner 批准的等效审查。核对实际配置，并分别验证机器人审查和 CI。
+并行启动 CI 与 [AGENTS.md](../../AGENTS.md#review-and-completion) 要求的审查。
+记录每项审查的方式、范围、基线、HEAD 和发现。R3 还需独立本地审查或
+Owner 批准的等效审查。另行核对平台要求的检查和审批。
 
 批量修复阻塞发现，针对受影响路径复验，记录修复、误报与延后的依据。R0 保留
 首轮必需审查，取消额外自主轮次。R1 最多两轮，R2/R3 最多三轮。并行审查计一轮，

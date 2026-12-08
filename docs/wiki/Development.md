@@ -7,8 +7,8 @@ English | [简体中文](Development.zh-CN.md) · [Wiki home](Home.md)
 The project policy and risk matrix live in [AGENTS.md](../../AGENTS.md).
 The adopted Manifest commit is
 [`6f387de5065b6ffc475908880362939185ff89d7`](https://github.com/KnowSky404/Manifest/blob/6f387de5065b6ffc475908880362939185ff89d7/docs/AI_NATIVE_DEVELOPMENT_WORKFLOW.md).
-Update this baseline deliberately. SubMan retains its Codex review requirement
-for R0 and uses isolated local Worker/DO and browser acceptance in place of a
+Update this baseline deliberately. SubMan requires independent code review for
+R0 and uses isolated local Worker/DO and browser acceptance in place of a
 standing PRE environment. The Owner approves an equivalent when a required
 boundary needs other evidence.
 
@@ -42,13 +42,10 @@ Use a draft if useful for early CI. For a multiline GitHub CLI body, pass
 
 ## Review before merge
 
-Start CI and required reviews in parallel. Check the bot summary on a ready PR
-or new head. Verify each required item's author, reviewed SHA and completion
-timestamp, then read the inline findings. If a required review is absent and
-idle, use the provider trigger once (`@codex review` or
-`@codex security review`). R3 also requires an independent local review or an
-Owner-approved equivalent. Verify current configuration and treat the bot and
-CI as separate evidence.
+Start CI and the reviews required by [AGENTS.md](../../AGENTS.md#review-and-completion)
+in parallel. Record each review method, scope, reviewed base and HEAD, and
+findings. R3 also requires an independent local review or an Owner-approved
+equivalent. Verify the platform-required checks and approvals separately.
 
 Batch blocking fixes and recheck the impacted paths. Record dispositions with
 evidence for fixes, false positives and deferrals. R0 retains its required
