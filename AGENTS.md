@@ -270,71 +270,11 @@ GitHub authentication remains outside that database:
   browser business JSON import/backup path, replace `subman.json` with an export,
   or treat diagnostics as business-data recovery.
 
-## Key Areas
+## Verification commands
 
-- Browser persistence and dispatch:
-  - `src/lib/stores/app.ts`
-  - `src/lib/workspace-cloud-status.ts`
-  - `src/lib/workspace-cloud-session.ts`
-  - `src/lib/workspace-operation-result.ts`
-  - `src/lib/workspace-operation-presenter.ts`
-  - `src/lib/workspace-queue-metrics.ts`
-  - `src/lib/workspace-mutation-queue.ts`
-  - `src/lib/workspace-mutation-sync.ts`
-  - `src/lib/workspace-mutation-sync-browser.ts`
-  - `src/lib/workspace-persistence.ts`
-  - `src/lib/workspace-sync-state-machine.ts`
-  - `src/lib/workspace-sync-status.ts`
-- Workspace protocol:
-  - `src/lib/workspace-document.ts`
-  - `src/lib/workspace-mutation.ts`
-  - `src/lib/workspace-data.ts`
-  - `src/lib/workspace-merge.ts`
-  - `src/lib/workspace-limits.ts`
-- Discovery, migration, and file ownership:
-  - `src/lib/workspace.ts`
-  - `src/lib/workspace-settings-controller.ts`
-  - `src/lib/workspace-browser-session-v2.ts`
-  - `src/lib/workspace-file-inventory.ts`
-  - `scripts/audit-workspace.ts`
-  - `docs/legacy-workspace-migration.md`
-- Coordinator and GitHub gateway:
-  - `src/lib/server/workspace-coordinator.ts`
-  - `src/lib/server/workspace-coordinator-core.ts`
-  - `src/lib/server/workspace-coordinator-journal.ts`
-  - `src/lib/server/workspace-gist.ts`
-  - `src/lib/server/api/bounded-json.ts`
-- Security and diagnostics:
-  - `src/lib/workspace-diagnostics.ts`
-  - `src/hooks.server.ts`
-- UI:
-  - `src/routes/auth/+page.svelte`
-  - `src/routes/gists/+page.svelte`
-  - `src/routes/nodes/+page.svelte`
-  - `src/routes/aggregate/+page.svelte`
-  - `src/routes/exports/+page.svelte`
-
-## Commands
-
-Use Bun 1.3.14 (the packageManager and CI version) for package management and
-scripts. `test:sing-box` requires Docker; E2E requires installed Chromium.
-
-```bash
-bun install --frozen-lockfile
-bun run docs:check
-bun test
-bun run test:sing-box
-bun run check
-bun run lint
-bun run test:cf
-bun run test:e2e
-bun run deploy:check
-```
-
-Use `bun add`, `bun add -d`, and `bun remove` for dependency changes.
-`check` includes generated Worker type verification. After binding/config
-changes, use `bun run generate:worker-types` and keep its reproducibility check
-green. Vite is for UI iteration; use `dev:cf` for Worker/DO runtime evidence.
+Use the package scripts and CI configuration for the current toolchain.
+Use Docker for sing-box integration and Chromium for E2E. Regenerate Worker
+types after binding changes. Use `dev:cf` for Worker/DO runtime evidence.
 
 ## Delivery Rules
 
